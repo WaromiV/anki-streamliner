@@ -1,0 +1,28 @@
+# --- secrets / environment ---
+.env
+.env.*
+!.env.example
+
+# --- personal Anki data (never publish) ---
+collection*.anki2
+collection*.anki2-wal
+collection*.anki2-shm
+collection.media/
+
+# --- TLS material (tls_test/test.key is a real private key) ---
+tls_test/
+*.key
+*.pem
+*.crt
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# --- misc local artifacts ---
+image.png
+audio/
