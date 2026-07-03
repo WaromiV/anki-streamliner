@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 340" width="1000" height="340" font-family="'Segoe UI',-apple-system,Roboto,Helvetica,Arial,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="0.55" stop-color="#211a4d"/>
+      <stop offset="1" stop-color="#3b0f5e"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0.35">
+      <stop offset="0" stop-color="#a78bfa">
+        <animate attributeName="stop-color" values="#a78bfa;#f0abfc;#67e8f9;#a78bfa" dur="7s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="1" stop-color="#67e8f9">
+        <animate attributeName="stop-color" values="#67e8f9;#a78bfa;#f0abfc;#67e8f9" dur="7s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <mask id="titleMask">
+      <rect width="1000" height="340" fill="black"/>
+      <text x="500" y="158" text-anchor="middle" font-size="80" font-weight="800" fill="white" letter-spacing="1">Anki&#160;Streamliner</text>
+    </mask>
+  </defs>
+
+  <rect width="1000" height="340" rx="24" fill="url(#bg)"/>
+
+  <!-- aurora blobs -->
+  <g opacity="0.4" filter="url(#glow)">
+    <circle cx="175" cy="80" r="95" fill="#6d28d9">
+      <animate attributeName="cy" values="80;120;80" dur="9s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="845" cy="275" r="115" fill="#0e7490">
+      <animate attributeName="cx" values="845;780;845" dur="11s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- floating flashcards -->
+  <g font-weight="700">
+    <g transform="translate(78 236) rotate(-8)">
+      <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -16;0 0" dur="5s" repeatCount="indefinite"/>
+        <rect width="84" height="58" rx="11" fill="#151b36" stroke="#a78bfa" stroke-opacity="0.55"/>
+        <text x="42" y="38" text-anchor="middle" font-size="26" fill="#e9d5ff">日本</text>
+      </g>
+    </g>
+    <g transform="translate(848 44) rotate(7)">
+      <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -13;0 0" dur="6.2s" repeatCount="indefinite"/>
+        <rect width="80" height="56" rx="11" fill="#151b36" stroke="#67e8f9" stroke-opacity="0.5"/>
+        <text x="40" y="37" text-anchor="middle" font-size="26" fill="#a5f3fc">単語</text>
+      </g>
+    </g>
+    <g transform="translate(862 232) rotate(-6)">
+      <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -18;0 0" dur="4.4s" repeatCount="indefinite"/>
+        <rect width="78" height="56" rx="11" fill="#151b36" stroke="#f0abfc" stroke-opacity="0.5"/>
+        <text x="39" y="37" text-anchor="middle" font-size="26" fill="#f5d0fe">学ぶ</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- pulsing sound bars (TTS motif) -->
+  <g transform="translate(96 300)" fill="#67e8f9">
+    <rect x="0"  y="-10" width="6" height="10" rx="3"><animate attributeName="height" values="8;28;8" dur="0.9s" repeatCount="indefinite"/><animate attributeName="y" values="-8;-28;-8" dur="0.9s" repeatCount="indefinite"/></rect>
+    <rect x="11" y="-18" width="6" height="18" rx="3"><animate attributeName="height" values="18;34;18" dur="0.9s" begin="0.15s" repeatCount="indefinite"/><animate attributeName="y" values="-18;-34;-18" dur="0.9s" begin="0.15s" repeatCount="indefinite"/></rect>
+    <rect x="22" y="-24" width="6" height="24" rx="3"><animate attributeName="height" values="24;12;24" dur="0.9s" begin="0.3s" repeatCount="indefinite"/><animate attributeName="y" values="-24;-12;-24" dur="0.9s" begin="0.3s" repeatCount="indefinite"/></rect>
+    <rect x="33" y="-16" width="6" height="16" rx="3"><animate attributeName="height" values="16;32;16" dur="0.9s" begin="0.45s" repeatCount="indefinite"/><animate attributeName="y" values="-16;-32;-16" dur="0.9s" begin="0.45s" repeatCount="indefinite"/></rect>
+    <rect x="44" y="-10" width="6" height="10" rx="3"><animate attributeName="height" values="10;24;10" dur="0.9s" begin="0.6s" repeatCount="indefinite"/><animate attributeName="y" values="-10;-24;-10" dur="0.9s" begin="0.6s" repeatCount="indefinite"/></rect>
+  </g>
+
+  <!-- title: soft glow behind + gradient with sweeping shine -->
+  <text x="500" y="158" text-anchor="middle" font-size="80" font-weight="800" fill="#7c3aed" opacity="0.55" filter="url(#glow)" letter-spacing="1">Anki&#160;Streamliner</text>
+  <g mask="url(#titleMask)">
+    <rect width="1000" height="340" fill="url(#shine)"/>
+    <rect x="-260" y="0" width="170" height="340" fill="#ffffff" opacity="0.5" transform="skewX(-18)">
+      <animate attributeName="x" values="-320;1220" dur="4.5s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- subtitle -->
+  <text x="500" y="205" text-anchor="middle" font-size="21" fill="#c4b5fd" font-weight="500" letter-spacing="0.4">Japanese flashcards, forged by AI &#8212; spoken &#183; illustrated &#183; synced</text>
+
+  <!-- streamline flow -->
+  <path d="M330 236 q42 -15 84 0 t84 0 t84 0 t84 0" stroke="url(#shine)" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="6 11">
+    <animate attributeName="stroke-dashoffset" values="0;-170" dur="3s" repeatCount="indefinite"/>
+  </path>
+</svg>
